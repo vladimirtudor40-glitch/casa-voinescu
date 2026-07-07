@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Voinescu — Pensiune agroturistică în Șimon, Bran</title>
+<meta name="description" content="Casa Voinescu · Natural Living & Eating. Pensiune agroturistică pe Valea Șimonului, la poalele Bucegilor — ciubăr cu apă caldă, piscină sezonieră, foișor, grătar și liniște de munte.">
+<meta name="theme-color" content="#FAFAF9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF9;
+  --surface:#FFFFFF;
+  --ink:#1C1C1A;
+  --ink-soft:#44403C;
+  --gray:#78716C;
+  --gray-light:#A8A29E;
+  --border:#E7E5E4;
+  --mist:#F2F1EF;
+  --accent:#3E5C4B;
+  --accent-deep:#2E463A;
+  --accent-wash:#EDF1EE;
+  --radius:20px;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Karla',system-ui,sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#fff}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ============ GRAIN OVERLAY ============ */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px clamp(20px,4vw,56px);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .45s var(--ease-out),box-shadow .45s var(--ease-out),padding .45s var(--ease-out);
+}
+.nav.scrolled{
+  background:rgba(250,250,249,.82);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 1px 0 var(--border);
+  padding-top:12px;padding-bottom:12px;
+}
+.brand{display:flex;align-items:center;gap:12px;z-index:102}
+.brand-mark{
+  width:40px;height:40px;border-radius:12px;background:var(--ink);
+  display:grid;place-items:center;flex-shrink:0;
+  transition:transform .5s var(--ease-spring),border-radius .5s var(--ease-out),background .4s;
+}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06);border-radius:50%;background:var(--accent)}
+.brand-name{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.01em}
+.brand-sub{display:block;font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray)}
+
+.nav-links{
+  display:flex;align-items:center;gap:4px;position:relative;
+  background:rgba(255,255,255,.55);
+  border:1px solid var(--border);
+  border-radius:100px;padding:5px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+/* the roaming pill that glides behind links */
+.nav-pill{
+  position:absolute;top:5px;left:0;height:calc(100% - 10px);
+  background:var(--ink);border-radius:100px;
+  opacity:0;transform:scale(.8);
+  transition:left .45s var(--ease-spring),width .45s var(--ease-spring),opacity .3s,transform .45s var(--ease-spring),background .3s;
+  z-index:0;pointer-events:none;
+}
+.nav-links.pill-on .nav-pill{opacity:1;transform:scale(1)}
+.nav-link{
+  position:relative;z-index:1;padding:9px 18px;border-radius:100px;
+  font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--ink-soft);
+  transition:color .3s;overflow:hidden;display:block;cursor:pointer;
+}
+.nav-link.is-hot{color:#fff}
+.nav-link.active:not(.is-hot){color:var(--accent)}
+/* per-letter roll */
+.nav-link .word{display:inline-block;position:relative;overflow:hidden;vertical-align:top}
+.nav-link .ch{display:inline-block;transition:transform .5s var(--ease-spring);transition-delay:calc(var(--i)*22ms);will-change:transform}
+.nav-link .ch::after{
+  content:attr(data-ch);position:absolute;left:0;top:100%;
+}
+.nav-link:hover .ch{transform:translateY(-100%)}
+
+.nav-cta{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#fff;border:none;border-radius:100px;
+  padding:12px 24px;font-weight:700;font-size:14px;letter-spacing:.03em;
+  overflow:hidden;transition:transform .3s var(--ease-spring),box-shadow .3s;
+  z-index:102;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(62,92,75,.5)}
+.nav-cta:active{transform:translateY(0) scale(.97)}
+.nav-cta .shine{
+  position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-20deg);transition:left .6s var(--ease-out);
+}
+.nav-cta:hover .shine{left:130%}
+.nav-cta svg{transition:transform .35s var(--ease-spring)}
+.nav-cta:hover svg{transform:translateX(3px)}
+
+/* burger */
+.burger{display:none;background:none;border:none;z-index:102;padding:8px}
+.burger span{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0;border-radius:2px;transition:transform .4s var(--ease-out),opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .nav-links{
+    position:fixed;inset:0;flex-direction:column;justify-content:center;gap:8px;
+    background:rgba(250,250,249,.96);backdrop-filter:blur(24px);
+    border:none;border-radius:0;padding:0;
+    opacity:0;pointer-events:none;transition:opacity .4s;
+  }
+  .nav-links.open{opacity:1;pointer-events:auto}
+  .nav-link{font-size:26px;font-family:var(--serif);font-weight:500;padding:12px 24px}
+  .nav-pill{display:none}
+  .burger{display:block}
+  .nav-cta .cta-label{display:none}
+  .nav-cta{padding:12px 16px}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:120px 24px 150px;overflow:hidden;
+}
+.hero-scene{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-photo{
+  position:absolute;inset:-8% 0;width:100%;height:116%;
+  object-fit:cover;object-position:center 62%;
+}
+.hero-veil{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(250,250,249,.94) 0%,rgba(250,250,249,.78) 26%,rgba(250,250,249,.42) 55%,rgba(250,250,249,.14) 78%,rgba(250,250,249,.6) 100%);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);background:rgba(255,255,255,.7);
+  backdrop-filter:blur(8px);
+  border-radius:100px;padding:8px 18px;
+  font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(62,92,75,.4)}50%{box-shadow:0 0 0 7px rgba(62,92,75,0)}}
+.hero h1{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(44px,7.4vw,104px);line-height:1.04;letter-spacing:-.015em;
+  margin:28px 0 24px;max-width:14ch;
+}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{max-width:52ch;font-size:clamp(16px,1.6vw,19px);font-weight:400;color:var(--gray);margin-bottom:38px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:16px 32px;border-radius:100px;font-weight:700;font-size:15px;letter-spacing:.02em;
+  border:1px solid transparent;overflow:hidden;
+  transition:transform .3s var(--ease-spring),box-shadow .3s,background .3s,color .3s,border-color .3s;
+}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover{background:var(--accent-deep);transform:translateY(-3px);box-shadow:0 16px 34px -12px rgba(28,28,26,.4)}
+.btn-ghost{background:rgba(255,255,255,.7);border-color:var(--border);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--gray-light);transform:translateY(-3px);box-shadow:0 12px 26px -14px rgba(28,28,26,.25)}
+.btn:active{transform:translateY(0) scale(.97)}
+.scroll-hint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray-light);
+}
+.scroll-hint .line{width:1px;height:44px;background:var(--border);position:relative;overflow:hidden}
+.scroll-hint .line::after{
+  content:"";position:absolute;top:-50%;left:0;width:100%;height:50%;
+  background:var(--accent);animation:drip 2s var(--ease-out) infinite;
+}
+@keyframes drip{to{top:110%}}
+
+/* hero reveal choreography */
+.hero .eyebrow,.hero h1,.hero .lead,.hero-actions{opacity:0;transform:translateY(28px);animation:rise 1s var(--ease-out) forwards}
+.hero h1{animation-delay:.12s}
+.hero .lead{animation-delay:.26s}
+.hero-actions{animation-delay:.4s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* mountain parallax layers */
+.layer{will-change:transform}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--surface);overflow:hidden;padding:22px 0;
+}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+.marquee-item{
+  display:flex;align-items:center;gap:26px;padding:0 26px;white-space:nowrap;
+  font-family:var(--serif);font-size:20px;font-style:italic;color:var(--ink-soft);
+}
+.marquee-item::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.55;flex-shrink:0}
+
+/* ============ SHARED SECTION ============ */
+section{padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px)}
+.container{max-width:1200px;margin:0 auto}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;
+  font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);
+}
+.sec-tag::before{content:"";width:32px;height:1px;background:var(--accent)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.4vw,56px);line-height:1.12;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--accent)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ DESPRE ============ */
+.about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,90px);align-items:center}
+.about-copy p{color:var(--gray);margin-top:22px;max-width:56ch}
+.about-copy p strong{color:var(--ink);font-weight:600}
+.about-visual{position:relative}
+.about-frame{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);
+  background:var(--surface);box-shadow:0 30px 60px -30px rgba(28,28,26,.18);
+  transform:rotate(1.2deg);transition:transform .6s var(--ease-spring);
+}
+.about-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.about-visual:hover .about-frame{transform:rotate(0deg) scale(1.015)}
+.about-badge{
+  position:absolute;bottom:-22px;left:-18px;
+  background:var(--ink);color:#fff;border-radius:16px;
+  padding:18px 22px;box-shadow:0 20px 40px -16px rgba(28,28,26,.45);
+  transform:rotate(-2deg);
+}
+.about-badge .n{font-family:var(--serif);font-size:26px;font-weight:600;display:block}
+.about-badge .l{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#C7C4C0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
+.fact{
+  display:flex;align-items:flex-start;gap:12px;padding:16px;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  transition:transform .35s var(--ease-spring),box-shadow .35s,border-color .35s;
+}
+.fact:hover{transform:translateY(-4px);box-shadow:0 14px 28px -16px rgba(28,28,26,.2);border-color:var(--gray-light)}
+.fact svg{flex-shrink:0;color:var(--accent);margin-top:2px}
+.fact b{display:block;font-size:14px}
+.fact span{font-size:13px;color:var(--gray)}
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr}
+  .about-badge{left:12px}
+}
+
+/* ============ CAMERE ============ */
+.rooms{background:var(--mist)}
+.rooms-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room-card{
+  position:relative;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .5s var(--ease-spring),box-shadow .5s var(--ease-out);
+}
+.room-card:hover{transform:translateY(-10px);box-shadow:0 34px 60px -28px rgba(28,28,26,.28)}
+.room-art{position:relative;aspect-ratio:4/2.7;overflow:hidden;background:var(--mist)}
+.room-art img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.room-card:hover .room-art img{transform:scale(1.06)}
+.room-tag{
+  position:absolute;top:14px;left:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:100px;padding:6px 14px;
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.room-body{padding:26px;display:flex;flex-direction:column;flex:1}
+.room-body h3{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:8px}
+.room-body p{font-size:14px;color:var(--gray);margin-bottom:18px}
+.room-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.room-list li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft)}
+.room-list svg{color:var(--accent);flex-shrink:0}
+.room-link{
+  margin-top:auto;display:inline-flex;align-items:center;gap:8px;
+  font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;
+}
+.room-link .arr{transition:transform .35s var(--ease-spring)}
+.room-link:hover .arr{transform:translateX(5px)}
+.room-link:hover{color:var(--accent)}
+@media (max-width:960px){.rooms-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+
+/* ============ EXPERIENTE ============ */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.exp-card{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:34px 28px;overflow:hidden;
+  transition:transform .45s var(--ease-spring),box-shadow .45s,border-color .45s;
+}
+.exp-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(320px 200px at var(--mx,50%) var(--my,0%),var(--accent-wash),transparent 70%);
+  opacity:0;transition:opacity .4s;
+}
+.exp-card:hover::before{opacity:1}
+.exp-card:hover{transform:translateY(-8px);box-shadow:0 26px 50px -26px rgba(28,28,26,.25);border-color:#D5D2CE}
+.exp-icon{
+  width:56px;height:56px;border-radius:16px;background:var(--accent-wash);
+  display:grid;place-items:center;color:var(--accent);margin-bottom:20px;
+  transition:transform .5s var(--ease-spring),background .4s,color .4s;
+}
+.exp-card:hover .exp-icon{transform:rotate(-6deg) scale(1.08);background:var(--accent);color:#fff}
+.exp-card h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:10px;position:relative}
+.exp-card p{font-size:14px;color:var(--gray);position:relative}
+.exp-num{
+  position:absolute;top:22px;right:24px;font-family:var(--serif);font-style:italic;
+  font-size:15px;color:var(--gray-light);
+}
+@media (max-width:960px){.exp-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.exp-grid{grid-template-columns:1fr}}
+
+/* ============ OFERTA BANNER ============ */
+.offer{
+  background:var(--ink);color:#fff;border-radius:calc(var(--radius) + 8px);
+  max-width:1200px;margin:0 auto;
+  padding:clamp(48px,6vw,80px);position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;
+}
+.offer::before{
+  content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(122,158,137,.28),transparent 70%);
+}
+.offer h2{color:#fff;max-width:20ch}
+.offer h2 em{color:#9CBBA8}
+.offer p{color:#B9B6B1;margin-top:14px;max-width:46ch}
+.offer .btn-solid{background:#fff;color:var(--ink)}
+.offer .btn-solid:hover{background:var(--accent-wash);box-shadow:0 16px 34px -12px rgba(0,0,0,.5)}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start}
+.contact-info p{color:var(--gray);margin-top:20px;max-width:46ch}
+.c-rows{margin-top:34px;display:flex;flex-direction:column;gap:6px}
+.c-row{
+  display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;
+  transition:background .3s,transform .3s var(--ease-spring);
+}
+.c-row:hover{background:var(--surface);transform:translateX(6px)}
+.c-row .ic{
+  width:44px;height:44px;border-radius:12px;background:var(--accent-wash);color:var(--accent);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.c-row b{display:block;font-size:15px}
+.c-row span{font-size:13.5px;color:var(--gray)}
+.form-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);
+  padding:clamp(28px,3.4vw,44px);box-shadow:0 30px 60px -34px rgba(28,28,26,.2);
+}
+.form-card h3{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:6px}
+.form-card > p{font-size:14px;color:var(--gray);margin-bottom:26px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.f-group label{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink-soft)}
+.f-group label .req{color:var(--accent)}
+.f-group input,.f-group textarea{
+  font-family:var(--sans);font-size:15px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--border);border-radius:12px;
+  padding:13px 16px;outline:none;width:100%;
+  transition:border-color .3s,box-shadow .3s,background .3s;
+}
+.f-group input:focus,.f-group textarea:focus{
+  border-color:var(--accent);background:#fff;
+  box-shadow:0 0 0 4px rgba(62,92,75,.12);
+}
+.f-group textarea{resize:vertical;min-height:110px}
+.f-note{font-size:12.5px;color:var(--gray-light);margin-top:14px;text-align:center}
+.form-btn{width:100%;justify-content:center;margin-top:6px}
+.form-btn.sent{background:var(--accent)}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--border);background:var(--surface);
+  padding:44px clamp(20px,5vw,64px);
+}
+.foot{
+  max-width:1200px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.foot small{color:var(--gray);font-size:13.5px}
+.foot-links{display:flex;gap:22px}
+.foot-links a{
+  font-size:13.5px;font-weight:600;color:var(--ink-soft);position:relative;
+}
+.foot-links a::after{
+  content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;
+  background:var(--accent);transform:scaleX(0);transform-origin:right;
+  transition:transform .35s var(--ease-out);
+}
+.foot-links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translate(-50%,calc(100% + 40px));
+  visibility:hidden;
+  background:var(--ink);color:#fff;border-radius:100px;padding:14px 26px;
+  font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 20px 44px -14px rgba(28,28,26,.5);z-index:200;
+  transition:transform .5s var(--ease-spring);
+}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast{transition:transform .5s var(--ease-spring),visibility 0s .5s}
+.toast.show{transition:transform .5s var(--ease-spring),visibility 0s 0s}
+.toast svg{color:#9CBBA8}
+
+/* ============ GALERIE ============ */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;
+  gap:14px;margin-top:56px;grid-auto-flow:dense;
+}
+.g-item{
+  position:relative;border-radius:16px;overflow:hidden;background:var(--mist);
+  border:1px solid var(--border);cursor:pointer;
+}
+.g-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s var(--ease-out),filter .5s;
+}
+.g-item:hover img{transform:scale(1.07)}
+.g-tall{grid-row:span 2}
+.g-wide{grid-column:span 2}
+.g-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:36px 16px 12px;
+  background:linear-gradient(180deg,transparent,rgba(20,20,18,.72));
+  color:#fff;font-size:13px;font-weight:600;letter-spacing:.03em;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s var(--ease-out),transform .4s var(--ease-out);
+}
+.g-item:hover .g-cap,.g-item:focus-visible .g-cap{opacity:1;transform:none}
+@media (max-width:900px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px}
+  .g-cap{opacity:1;transform:none;font-size:12px;padding:26px 12px 10px}
+}
+
+/* ============ COOKIE BANNER ============ */
+.cookies{
+  position:fixed;bottom:20px;left:50%;transform:translate(-50%,calc(100% + 40px));
+  width:min(680px,calc(100vw - 32px));z-index:300;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border);border-radius:20px;
+  box-shadow:0 30px 70px -24px rgba(28,28,26,.35);
+  padding:20px 22px;display:flex;align-items:center;gap:18px;
+  transition:transform .6s var(--ease-spring);visibility:hidden;
+}
+.cookies.show{transform:translate(-50%,0);visibility:visible}
+.cookies .ck-ic{
+  width:44px;height:44px;border-radius:14px;background:var(--accent-wash);color:var(--accent);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.cookies p{font-size:13.5px;line-height:1.5;color:var(--ink-soft);flex:1;min-width:0}
+.cookies p b{color:var(--ink)}
+.ck-actions{display:flex;gap:10px;flex-shrink:0}
+.ck-btn{
+  border:none;border-radius:100px;padding:11px 20px;font-weight:700;font-size:13.5px;
+  transition:transform .25s var(--ease-spring),box-shadow .25s,background .25s,color .25s;
+}
+.ck-btn:hover{transform:translateY(-2px)}
+.ck-btn:active{transform:scale(.96)}
+.ck-accept{background:var(--accent);color:#fff}
+.ck-accept:hover{background:var(--accent-deep);box-shadow:0 10px 22px -8px rgba(62,92,75,.5)}
+.ck-decline{background:transparent;color:var(--ink-soft);border:1px solid var(--border)}
+.ck-decline:hover{border-color:var(--gray-light);color:var(--ink)}
+@media (max-width:640px){
+  .cookies{flex-wrap:wrap;padding:18px;gap:12px;bottom:12px}
+  .cookies .ck-ic{width:38px;height:38px}
+  .cookies p{flex-basis:calc(100% - 52px)}
+  .ck-actions{width:100%}
+  .ck-btn{flex:1;padding:13px 10px;text-align:center}
+}
+
+/* ============ MOBILE POLISH ============ */
+@media (max-width:640px){
+  .hero{padding:104px 20px 120px}
+  .hero h1{font-size:clamp(40px,11.5vw,56px)}
+  .hero p.lead{font-size:15.5px}
+  .btn{padding:15px 26px;font-size:14.5px}
+  section{padding-left:18px;padding-right:18px}
+  .facts{grid-template-columns:1fr}
+  .offer{border-radius:22px;text-align:left}
+  .marquee-item{font-size:17px;padding:0 18px;gap:18px}
+  .scroll-hint{display:none}
+  .about-badge{padding:14px 18px}
+  .about-badge .n{font-size:21px}
+  .form-card{padding:24px 18px}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .hero .eyebrow,.hero h1,.hero .lead,.hero-actions{opacity:1;transform:none}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#acasa" aria-label="Casa Voinescu — acasă">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>
+    </span>
+    <span>
+      <span class="brand-name">Casa Voinescu</span>
+      <span class="brand-sub">Șimon · Bran</span>
+    </span>
+  </a>
+
+  <nav class="nav-links" id="navLinks" aria-label="Navigație principală">
+    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+    <a class="nav-link" href="#acasa">Acasă</a>
+    <a class="nav-link" href="#despre">Despre</a>
+    <a class="nav-link" href="#camere">Camere</a>
+    <a class="nav-link" href="#experiente">Experiențe</a>
+    <a class="nav-link" href="#galerie">Galerie</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </nav>
+
+  <a class="nav-cta" href="#contact">
+    <span class="shine" aria-hidden="true"></span>
+    <span class="cta-label">Rezervă acum</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+
+  <button class="burger" id="burger" aria-label="Deschide meniul" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="acasa" style="padding-left:24px;padding-right:24px">
+  <div class="hero-scene" aria-hidden="true">
+    <img class="hero-photo layer" data-depth="0.35" src="img/photo-01.jpg" alt="" width="1920" height="1440" fetchpriority="high" decoding="async">
+    <div class="hero-veil"></div>
+  </div>
+
+  <span class="eyebrow"><span class="dot"></span>Pensiune agroturistică · Valea Șimonului</span>
+  <h1>Liniștea muntelui, <em>acasă</em> la Voinescu</h1>
+  <p class="lead">La poalele Bucegilor, între livezi, dealuri și păduri, Casa Voinescu vă așteaptă cu ospitalitate autentică, mese tradiționale și aer curat de munte — la doar câțiva kilometri de Castelul Bran.</p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="#contact">Rezervă sejurul
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <a class="btn btn-ghost" href="#camere">Vezi camerele</a>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Descoperă</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Natural Living &amp; Eating</span>
+    <span class="marquee-item">Ciubăr cu apă caldă</span>
+    <span class="marquee-item">Piscină sezonieră</span>
+    <span class="marquee-item">Bucătărie tradițională</span>
+    <span class="marquee-item">Drumeții montane</span>
+    <span class="marquee-item">Foișor &amp; grătar</span>
+    <span class="marquee-item">Fântâni tradiționale</span>
+    <span class="marquee-item">Livezi &amp; grădini</span>
+  </div>
+</div>
+
+<!-- ============ DESPRE ============ -->
+<section class="about" id="despre">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <span class="sec-tag">Despre noi</span>
+      <h2>Un colț de <em>Românie autentică</em>, pe Valea Șimonului</h2>
+      <p>Casa Voinescu — <strong>Natural Living &amp; Eating</strong> — este o pensiune agroturistică așezată în satul Șimon, comuna Bran, într-un peisaj de o frumusețe aparte: dealuri blânde, păduri de brad, grădini și livezi pitorești, cu Munții Bucegi veghind la orizont.</p>
+      <p>Curtea generoasă păstrează spiritul gospodăriei tradiționale: <strong>foișor de lemn, ciubăr cu apă caldă, afumători și fântâni tradiționale funcționale</strong>, spații de relaxare și de luat masa în aer liber. Traseele montane pornesc chiar din apropierea casei.</p>
+      <div class="facts">
+        <div class="fact">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          <div><b>La poalele Bucegilor</b><span>trasee montane din apropiere</span></div>
+        </div>
+        <div class="fact">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/></svg>
+          <div><b>Aproape de Castelul Bran</b><span>la doar câțiva kilometri</span></div>
+        </div>
+        <div class="fact">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M12 6v6l4 2"/></svg>
+          <div><b>Mic dejun</b><span>continental sau bufet</span></div>
+        </div>
+        <div class="fact">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+          <div><b>Animale acceptate</b><span>vin și prietenii blănoși</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <img src="img/ext-5.jpg" alt="Curtea Casei Voinescu văzută de pe balcon — aleea pietruită, locul de joacă și dealurile Șimonului" loading="lazy" decoding="async" width="960" height="1280">
+      </div>
+      <div class="about-badge" aria-hidden="true">
+        <span class="n">−10%</span>
+        <span class="l">la sejururi de 5+ nopți</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMERE ============ -->
+<section class="rooms" id="camere">
+  <div class="container">
+    <div class="rooms-head reveal">
+      <div>
+        <span class="sec-tag">Cazare</span>
+        <h2>Camere cu suflet <em>de munte</em></h2>
+      </div>
+      <p style="max-width:40ch;color:var(--gray);font-size:15px">Fiecare unitate are baie proprie cu duș, TV prin cablu și bucătărie complet utilată — frigider, cuptor, cuptor cu microunde, cafetieră și fierbător.</p>
+    </div>
+
+    <div class="rooms-grid">
+      <!-- dubla -->
+      <article class="room-card reveal">
+        <div class="room-art">
+          <img src="img/room-5.jpg" alt="Camera dublă — pat matrimonial cu prosoape aranjate în formă de lebede" loading="lazy" decoding="async" width="1280" height="878">
+        </div>
+        <span class="room-tag">2 persoane</span>
+        <div class="room-body">
+          <h3>Camera Dublă</h3>
+          <p>Intimă și luminoasă, cu vedere spre dealurile Șimonului — refugiul perfect pentru două persoane.</p>
+          <ul class="room-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pat matrimonial confortabil</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Baie proprie cu duș</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>TV prin cablu &amp; WiFi gratuit</li>
+          </ul>
+          <a class="room-link" href="#contact">Rezervă camera <span class="arr">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span></a>
+        </div>
+      </article>
+
+      <!-- tripla -->
+      <article class="room-card reveal" style="transition-delay:.1s">
+        <div class="room-art">
+          <img src="img/room-2.jpg" alt="Camera triplă — pat dublu și canapea, TV și perdele decorative" loading="lazy" decoding="async" width="1280" height="1006">
+        </div>
+        <span class="room-tag">3 persoane</span>
+        <div class="room-body">
+          <h3>Camera Triplă</h3>
+          <p>Spațioasă și primitoare — ideală pentru familii mici sau grupuri de prieteni porniți la drum.</p>
+          <ul class="room-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pat dublu + pat single</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Baie proprie cu duș</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Uscător de păr &amp; articole de toaletă</li>
+          </ul>
+          <a class="room-link" href="#contact">Rezervă camera <span class="arr">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span></a>
+        </div>
+      </article>
+
+      <!-- apartament -->
+      <article class="room-card reveal" style="transition-delay:.2s">
+        <div class="room-art">
+          <img src="img/room-1.jpg" alt="Apartamentul Family — dormitor cu pat matrimonial, canapea și mobilier din lemn masiv" loading="lazy" decoding="async" width="1280" height="1327">
+        </div>
+        <span class="room-tag">Până la 4–5 persoane</span>
+        <div class="room-body">
+          <h3>Apartament cu 2 dormitoare</h3>
+          <p>Un mic apartament de vacanță, cu două dormitoare și spațiu generos — ca acasă, dar la munte.</p>
+          <ul class="room-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Două dormitoare separate</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bucătărie complet utilată</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Loc de masă &amp; zonă de relaxare</li>
+          </ul>
+          <a class="room-link" href="#contact">Rezervă apartamentul <span class="arr">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENTE ============ -->
+<section id="experiente">
+  <div class="container">
+    <div class="reveal" style="max-width:640px">
+      <span class="sec-tag">Experiențe</span>
+      <h2>Zile pline, seri <em>tihnite</em></h2>
+      <p style="color:var(--gray);margin-top:18px">Tot ce are nevoie o vacanță la munte, chiar în curtea casei — și trasee care pornesc de la poartă.</p>
+    </div>
+
+    <div class="exp-grid">
+      <article class="exp-card reveal">
+        <span class="exp-num">01</span>
+        <div class="exp-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M8 8h8a4 4 0 0 1 4 4v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3a4 4 0 0 1 4-4Z"/><path d="M4 13h16"/></svg>
+        </div>
+        <h3>Ciubăr cu apă caldă</h3>
+        <p>Relaxare fierbinte sub cerul liber, în ciubărul tradițional de lemn — perfect după o zi pe munte.</p>
+      </article>
+
+      <article class="exp-card reveal" style="transition-delay:.06s">
+        <span class="exp-num">02</span>
+        <div class="exp-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0"/><path d="M2 12h20"/><path d="M12 12v8"/><path d="M8 20h8"/></svg>
+        </div>
+        <h3>Foișor &amp; grătar</h3>
+        <p>Foișor încăpător, grătar cu plită și mese în aer liber — pentru serile lungi cu familia și prietenii.</p>
+      </article>
+
+      <article class="exp-card reveal" style="transition-delay:.12s">
+        <span class="exp-num">03</span>
+        <div class="exp-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17c1.5-1.5 3-2 4.5-2s3 .5 4.5 2 3 2 4.5 2 3-.5 4.5-2"/><path d="M2 12c1.5-1.5 3-2 4.5-2s3 .5 4.5 2 3 2 4.5 2 3-.5 4.5-2"/><path d="M2 7c1.5-1.5 3-2 4.5-2s3 .5 4.5 2 3 2 4.5 2 3-.5 4.5-2"/></svg>
+        </div>
+        <h3>Piscină sezonieră</h3>
+        <p>Piscină exterioară deschisă în sezonul cald, cu șezlonguri și priveliște spre dealuri.</p>
+      </article>
+
+      <article class="exp-card reveal" style="transition-delay:.18s">
+        <span class="exp-num">04</span>
+        <div class="exp-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+        </div>
+        <h3>Drumeții montane</h3>
+        <p>Trasee spre Bucegi și Piatra Craiului pornesc din apropierea casei — pentru orice nivel de antrenament.</p>
+      </article>
+
+      <article class="exp-card reveal" style="transition-delay:.24s">
+        <span class="exp-num">05</span>
+        <div class="exp-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M12 8v8"/><path d="M8 22l4-6 4 6"/><path d="M7 12h10"/></svg>
+        </div>
+        <h3>Loc de joacă</h3>
+        <p>Spațiu de joacă amenajat în curte — copiii au lumea lor, părinții au liniștea lor.</p>
+      </article>
+
+      <article class="exp-card reveal" style="transition-delay:.3s">
+        <span class="exp-num">06</span>
+        <div class="exp-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 3-2 5-4 7l-3 6-3-6c-2-2-4-4-4-7a7 7 0 0 1 7-7Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <h3>Gustul locului</h3>
+        <p>Afumători funcționale, fântâni tradiționale și bucate gătite ca la mama acasă — Natural Living &amp; Eating.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section id="galerie" style="padding-top:0">
+  <div class="container">
+    <div class="reveal" style="max-width:640px">
+      <span class="sec-tag">Galerie</span>
+      <h2>Priveliști <em>de acasă</em></h2>
+      <p style="color:var(--gray);margin-top:18px">Curtea, camerele și bucatele noastre — exact așa cum le veți găsi.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <figure class="g-item g-tall" tabindex="0">
+        <img src="img/amen-1.jpg" alt="Curtea cu foișor, grătar din cărămidă și piscină, cu dealurile în fundal" loading="lazy" decoding="async" width="960" height="1280">
+        <figcaption class="g-cap">Foișorul și grătarul din curte</figcaption>
+      </figure>
+      <figure class="g-item g-wide" tabindex="0">
+        <img src="img/ext-1.jpg" alt="Casa și locul de joacă pentru copii, într-o zi însorită de vară" loading="lazy" decoding="async" width="1280" height="787">
+        <figcaption class="g-cap">Locul de joacă, sub măr</figcaption>
+      </figure>
+      <figure class="g-item" tabindex="0">
+        <img src="img/food-1.jpg" alt="Ruladă de casă cu piure de cartofi și sos, servită la pensiune" loading="lazy" decoding="async" width="1233" height="1280">
+        <figcaption class="g-cap">Bucate gătite în casă</figcaption>
+      </figure>
+      <figure class="g-item" tabindex="0">
+        <img src="img/kitchen-1.jpg" alt="Bucătărie complet utilată, cu bar din lemn masiv" loading="lazy" decoding="async" width="1280" height="948">
+        <figcaption class="g-cap">Bucătăria complet utilată</figcaption>
+      </figure>
+      <figure class="g-item g-tall" tabindex="0">
+        <img src="img/ext-4.jpg" alt="Fânețe cu flori de salvie violetă lângă gardul pensiunii" loading="lazy" decoding="async" width="591" height="1280">
+        <figcaption class="g-cap">Fânețele Șimonului, în iunie</figcaption>
+      </figure>
+      <figure class="g-item" tabindex="0">
+        <img src="img/room-3.jpg" alt="Dormitor luminos cu dulapuri mari și perdele albastre" loading="lazy" decoding="async" width="1280" height="795">
+        <figcaption class="g-cap">Dormitor în apartament</figcaption>
+      </figure>
+      <figure class="g-item" tabindex="0">
+        <img src="img/ext-2.jpg" alt="Plăcintă de casă cu brânză dulce și stafide, proaspăt scoasă din cuptor" loading="lazy" decoding="async" width="1273" height="1280">
+        <figcaption class="g-cap">Plăcintă ca la mama acasă</figcaption>
+      </figure>
+      <figure class="g-item g-wide" tabindex="0">
+        <img src="img/nature-1.jpg" alt="Deal înzăpezit cu brazi, iarna, lângă pensiune" loading="lazy" decoding="async" width="1006" height="920">
+        <figcaption class="g-cap">Iarna, pe dealul din spatele casei</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section style="padding-top:0">
+  <div class="offer reveal">
+    <div>
+      <h2>Stai mai mult, <em>plătești mai puțin</em></h2>
+      <p>Pentru sejururile de cel puțin 5 nopți oferim o reducere de 10%. Parcare privată gratuită și WiFi incluse pentru toți oaspeții.</p>
+    </div>
+    <a class="btn btn-solid" href="#contact">Cere ofertă
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="background:var(--mist)">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="sec-tag">Rezervări</span>
+      <h2>Vă așteptăm <em>la Șimon</em></h2>
+      <p>Scrieți-ne perioada dorită și numărul de oaspeți, iar noi revenim cu disponibilitatea și cea mai bună ofertă.</p>
+      <div class="c-rows">
+        <div class="c-row">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><b>Adresă</b><span>Sat Șimon, Comuna Bran, jud. Brașov</span></div>
+        </div>
+        <a class="c-row" href="https://www.google.com/maps/place/Casa+Voinescu/@45.4688422,25.3521329,17z" target="_blank" rel="noopener">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg></span>
+          <div><b>Google Maps</b><span>deschide locația și vezi recenziile</span></div>
+        </a>
+        <div class="c-row">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M12 6v6l4 2"/></svg></span>
+          <div><b>Check-in</b><span>după-amiaza · Check-out: dimineața</span></div>
+        </div>
+        <div class="c-row">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg></span>
+          <div><b>Facilități incluse</b><span>WiFi gratuit · parcare privată gratuită</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal" style="transition-delay:.1s">
+      <h3>Cerere de rezervare</h3>
+      <p>Completați formularul și revenim în cel mai scurt timp.</p>
+      <form id="bookForm" novalidate>
+        <div class="f-row">
+          <div class="f-group">
+            <label for="fname">Nume complet <span class="req">*</span></label>
+            <input id="fname" name="nume" type="text" autocomplete="name" placeholder="Ion Popescu" required>
+          </div>
+          <div class="f-group">
+            <label for="femail">Email <span class="req">*</span></label>
+            <input id="femail" name="email" type="email" autocomplete="email" placeholder="ion@email.ro" required>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label for="fin">Sosire <span class="req">*</span></label>
+            <input id="fin" name="sosire" type="date" required>
+          </div>
+          <div class="f-group">
+            <label for="fout">Plecare <span class="req">*</span></label>
+            <input id="fout" name="plecare" type="date" required>
+          </div>
+        </div>
+        <div class="f-group">
+          <label for="fmsg">Mesaj</label>
+          <textarea id="fmsg" name="mesaj" placeholder="Câți oaspeți sunteți, ce cameră preferați, întrebări…"></textarea>
+        </div>
+        <button class="btn btn-solid form-btn" type="submit" id="formBtn">
+          <span id="formBtnLabel">Trimite cererea</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+        <p class="f-note">Demo — formularul nu trimite încă date reale.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot">
+    <small>© 2026 Casa Voinescu · Natural Living &amp; Eating — Șimon, Bran, Brașov</small>
+    <nav class="foot-links" aria-label="Linkuri subsol">
+      <a href="#despre">Despre</a>
+      <a href="#camere">Camere</a>
+      <a href="#experiente">Experiențe</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Preferințe cookie-uri" aria-live="polite">
+  <span class="ck-ic" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></svg>
+  </span>
+  <p><b>Folosim cookie-uri.</b> Cele necesare fac site-ul să funcționeze; cele opționale ne ajută să înțelegem cum este folosit. Puteți alege oricând.</p>
+  <div class="ck-actions">
+    <button class="ck-btn ck-decline" id="ckDecline" type="button">Doar necesare</button>
+    <button class="ck-btn ck-accept" id="ckAccept" type="button">Acceptă toate</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span>Cererea a fost înregistrată. Mulțumim!</span>
+</div>
+
+<script>
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- nav scrolled state ---------- */
+const nav = document.getElementById('nav');
+const onScrollNav = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+onScrollNav();
+window.addEventListener('scroll', onScrollNav, {passive:true});
+
+/* ---------- per-letter roll on menu links ---------- */
+document.querySelectorAll('.nav-link').forEach(link => {
+  const text = link.textContent.trim();
+  link.setAttribute('aria-label', text);
+  link.textContent = '';
+  const word = document.createElement('span');
+  word.className = 'word';
+  word.setAttribute('aria-hidden', 'true');
+  [...text].forEach((c, i) => {
+    const ch = document.createElement('span');
+    ch.className = 'ch';
+    ch.style.setProperty('--i', i);
+    ch.textContent = c === ' ' ? ' ' : c;
+    ch.dataset.ch = c === ' ' ? ' ' : c;
+    word.appendChild(ch);
+  });
+  link.appendChild(word);
+});
+
+/* ---------- roaming pill behind menu links ---------- */
+const navLinks = document.getElementById('navLinks');
+const pill = document.getElementById('navPill');
+const links = [...navLinks.querySelectorAll('.nav-link')];
+let activeLink = links[0];
+
+function movePill(el){
+  if (window.innerWidth <= 900) return;
+  const parent = navLinks.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  pill.style.left = (r.left - parent.left) + 'px';
+  pill.style.width = r.width + 'px';
+  navLinks.classList.add('pill-on');
+  links.forEach(l => l.classList.toggle('is-hot', l === el));
+}
+function restPill(){
+  if (activeLink) { movePill(activeLink); }
+  else {
+    navLinks.classList.remove('pill-on');
+    links.forEach(l => l.classList.remove('is-hot'));
+  }
+}
+links.forEach(l => l.addEventListener('mouseenter', () => movePill(l)));
+navLinks.addEventListener('mouseleave', restPill);
+
+/* ---------- scroll spy ---------- */
+const sections = ['acasa','despre','camere','experiente','galerie','contact']
+  .map(id => document.getElementById(id)).filter(Boolean);
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const id = '#' + e.target.id;
+    const match = links.find(l => l.getAttribute('href') === id);
+    if (match) {
+      activeLink = match;
+      links.forEach(l => l.classList.toggle('active', l === match));
+      if (!navLinks.matches(':hover')) restPill();
+    }
+  });
+}, {rootMargin:'-40% 0px -55% 0px'});
+sections.forEach(s => spy.observe(s));
+window.addEventListener('load', restPill);
+window.addEventListener('resize', restPill);
+
+/* ---------- mobile burger ---------- */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+links.forEach(l => l.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  burger.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}));
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- hero parallax ---------- */
+const layers = document.querySelectorAll('.hero .layer');
+if (!reduceMotion && layers.length) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) {
+        layers.forEach(l => {
+          l.style.transform = `translateY(${y * parseFloat(l.dataset.depth) * 0.35}px)`;
+        });
+      }
+      ticking = false;
+    });
+  }, {passive:true});
+}
+
+/* ---------- marquee duplication ---------- */
+const track = document.getElementById('marqueeTrack');
+track.innerHTML += track.innerHTML;
+
+/* ---------- spotlight follows cursor on experience cards ---------- */
+document.querySelectorAll('.exp-card').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+/* ---------- cookie consent ---------- */
+const ck = document.getElementById('cookies');
+const CK_KEY = 'cv-consent';
+function closeCk(value){
+  try { localStorage.setItem(CK_KEY, value); } catch(e) {}
+  ck.classList.remove('show');
+}
+try {
+  if (!localStorage.getItem(CK_KEY)) {
+    setTimeout(() => ck.classList.add('show'), 1200);
+  }
+} catch(e) {}
+document.getElementById('ckAccept').addEventListener('click', () => closeCk('all'));
+document.getElementById('ckDecline').addEventListener('click', () => closeCk('necessary'));
+
+/* ---------- form demo ---------- */
+const form = document.getElementById('bookForm');
+const toast = document.getElementById('toast');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  const btn = document.getElementById('formBtn');
+  const label = document.getElementById('formBtnLabel');
+  btn.disabled = true;
+  label.textContent = 'Se trimite…';
+  setTimeout(() => {
+    btn.classList.add('sent');
+    label.textContent = 'Trimis ✓'.replace(' ✓','');
+    label.textContent = 'Cerere trimisă';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.classList.remove('sent');
+      label.textContent = 'Trimite cererea';
+      form.reset();
+    }, 4500);
+  }, 900);
+});
+</script>
+</body>
+</html>
